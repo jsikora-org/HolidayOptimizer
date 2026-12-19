@@ -80,39 +80,45 @@
   font-weight: 700;
 }
 
-/* Propozycje: im lepszy mostek, tym mocniej wyróżniony. */
+/* Propozycje: zawsze przerywana ramka w jednym kolorze; im lepszy mostek, tym mocniejszy odcień. */
 .day--suggested {
-  border: 1px dashed var(--ho-accent-cyan);
-  background: var(--ho-suggested-bg);
-}
-
-.day--suggested[data-tier='great'] {
-  border-style: solid;
-  background: rgba(34, 211, 238, 0.22);
-}
-
-.day--suggested[data-tier='top'] {
-  border: 2px solid #fbbf24;
-  background: rgba(251, 191, 36, 0.22);
-  color: var(--ho-text);
-  font-weight: 700;
-  box-shadow: 0 0 12px rgba(251, 191, 36, 0.45);
-  animation: pulse 2.4s ease-in-out infinite;
+  --strength: 35%;
+  position: relative;
+  border: 1.5px dashed color-mix(in srgb, var(--ho-accent-cyan) calc(var(--strength) + 30%), transparent);
+  background: color-mix(in srgb, var(--ho-accent-cyan) calc(var(--strength) * 0.5), transparent);
 }
 
 .day--suggested[data-tier='low'] {
-  opacity: 0.75;
+  --strength: 10%;
 }
 
-@keyframes pulse {
-  50% {
-    box-shadow: 0 0 2px rgba(251, 191, 36, 0.2);
-  }
+.day--suggested[data-tier='ok'] {
+  --strength: 25%;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .day--suggested[data-tier='top'] {
-    animation: none;
+.day--suggested[data-tier='great'] {
+  --strength: 50%;
+}
+
+.day--suggested[data-tier='top'] {
+  --strength: 80%;
+  border-width: 2px;
+  font-weight: 700;
+  box-shadow: 0 0 12px color-mix(in srgb, var(--ho-accent-cyan) 45%, transparent);
+
+  /* Petarda — wykrzyknik w rogu. */
+  &::after {
+    content: '!';
+    position: absolute;
+    top: -6px;
+    right: -5px;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: var(--ho-accent-cyan);
+    color: #0b0b14;
+    font: 800 10px/14px var(--ho-font-display);
+    text-align: center;
   }
 }
 

@@ -17,7 +17,7 @@ export class PlannerPanel {
   protected readonly store = inject(PlannerStore);
   protected readonly fmt = formatShort;
   protected readonly tierLabel: Record<BridgeTier, string> = {
-    top: 'petarda',
+    top: 'petarda!',
     great: 'super',
     ok: 'ok',
     low: 'słabo',

@@ -153,15 +153,9 @@
   background: var(--ho-vacation-submitted-bg);
 }
 
-.swatch--top {
-  background: rgba(251, 191, 36, 0.22);
-  border: 2px solid #fbbf24;
-  box-sizing: border-box;
-}
-
 .swatch--suggested {
-  background: var(--ho-suggested-bg);
-  border: 1px dashed var(--ho-accent-cyan);
+  background: linear-gradient(90deg, color-mix(in srgb, var(--ho-accent-cyan) 8%, transparent), color-mix(in srgb, var(--ho-accent-cyan) 35%, transparent));
+  border: 1.5px dashed var(--ho-accent-cyan);
   box-sizing: border-box;
 }
 

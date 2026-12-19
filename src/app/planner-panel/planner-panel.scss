@@ -131,28 +131,34 @@
   --mat-checkbox-selected-pressed-icon-color: var(--ho-vacation);
 }
 
-/* Propozycje mostków — kolor i pasek wg opłacalności. */
+/* Propozycje mostków — jeden kolor, mocniejszy odcień dla lepszych. */
 .item--bridge {
-  --tier: var(--ho-accent-cyan);
-  border-color: color-mix(in srgb, var(--tier) 35%, transparent);
+  --strength: 35%;
+  --tier: color-mix(in srgb, var(--ho-accent-cyan) calc(var(--strength) + 30%), var(--ho-text-dim));
+  border: 1px dashed color-mix(in srgb, var(--ho-accent-cyan) calc(var(--strength) + 20%), transparent);
+  background: color-mix(in srgb, var(--ho-accent-cyan) calc(var(--strength) * 0.25), var(--ho-field-bg));
 
   .item__big {
     color: var(--tier);
   }
 }
 
-.item--bridge[data-tier='top'] {
-  --tier: #fbbf24;
-  background: rgba(251, 191, 36, 0.1);
-  box-shadow: 0 0 16px rgba(251, 191, 36, 0.18);
+.item--bridge[data-tier='low'] {
+  --strength: 10%;
 }
 
 .item--bridge[data-tier='ok'] {
-  --tier: #a78bfa;
+  --strength: 25%;
 }
 
-.item--bridge[data-tier='low'] {
-  --tier: var(--ho-text-dim);
+.item--bridge[data-tier='great'] {
+  --strength: 50%;
+}
+
+.item--bridge[data-tier='top'] {
+  --strength: 80%;
+  border-width: 1.5px;
+  box-shadow: 0 0 16px color-mix(in srgb, var(--ho-accent-cyan) 20%, transparent);
 }
 
 .item__meta strong {
@@ -199,7 +205,7 @@
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.04em;
-  color: #1c1b29;
-  background: #fbbf24;
+  color: #0b0b14;
+  background: var(--ho-accent-cyan);
   vertical-align: middle;
 }
