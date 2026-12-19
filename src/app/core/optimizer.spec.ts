@@ -1,5 +1,5 @@
 import { buildYear } from './calendar';
-import { findBridges, freeStreaks, planBridges } from './optimizer';
+import { bridgeScore, bridgeTier, findBridges, freeStreaks, planBridges } from './optimizer';
 import { migrateLegacy } from './planner.store';
 
 describe('findBridges (2026)', () => {
@@ -56,6 +56,19 @@ describe('migrateLegacy', () => {
       daysSelected: [{ day: '2', month: '5', year: '2023' }],
       vacationDays: {},
     });
-    expect(migrateLegacy(raw)).toEqual({ year: 2023, allowance: {}, selected: ['2023-05-02'] });
+    expect(migrateLegacy(raw)).toEqual({ year: 2023, allowance: {}, carryOverride: {}, selected: ['2023-05-02'], submitted: [] });
+  });
+});
+
+describe('bridgeScore', () => {
+  it.each([
+    [4, 80, 'top'],
+    [3, 60, 'great'],
+    [2.25, 45, 'ok'],
+    [1.8, 36, 'low'],
+    [7, 100, 'top'],
+  ])('%f dni za 1 → %i%% (%s)', (efficiency, score, tier) => {
+    expect(bridgeScore({ efficiency })).toBe(score);
+    expect(bridgeTier(score)).toBe(tier);
   });
 });

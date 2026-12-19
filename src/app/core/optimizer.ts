@@ -80,7 +80,24 @@ export function findBridges(
   );
 }
 
-/** Zachłannie wybiera najlepsze mostki mieszczące się w puli dni urlopu. */
+export type BridgeTier = 'top' | 'great' | 'ok' | 'low';
+
+/** Dni wolnego za 1 dzień urlopu, przy których wynik to 100%. */
+const SCORE_FULL_RATIO = 5;
+
+/** Opłacalność 0–100%: 4 dni wolnego za 1 dzień urlopu → 80%. */
+export function bridgeScore(bridge: Pick<Bridge, 'efficiency'>): number {
+  return Math.min(100, Math.round((bridge.efficiency / SCORE_FULL_RATIO) * 100));
+}
+
+export function bridgeTier(score: number): BridgeTier {
+  if (score >= 80) return 'top';
+  if (score >= 60) return 'great';
+  if (score >= 40) return 'ok';
+  return 'low';
+}
+
+/** Zachłannie wybiera najlepsze mostki mieszczące się w puli dni urlopu (od najlepszego). */
 export function planBridges(bridges: readonly Bridge[], budget: number): Bridge[] {
   const plan: Bridge[] = [];
   let left = budget;
@@ -90,7 +107,7 @@ export function planBridges(bridges: readonly Bridge[], budget: number): Bridge[
       left -= bridge.days.length;
     }
   }
-  return plan.sort((a, b) => a.from.localeCompare(b.from));
+  return plan;
 }
 
 /** Ciągi wolnych dni o długości co najmniej `minLength` (domyślnie dłuższe niż zwykły weekend). */

@@ -1,5 +1,44 @@
 <section class="panel">
   <header class="panel__header">
+    <mat-icon>event_available</mat-icon>
+    <h2>Twoje urlopy</h2>
+  </header>
+
+  @if (store.blocks().length) {
+    <ul class="list">
+      @for (block of store.blocks(); track block.from) {
+        <li class="item item--block" [class.item--submitted]="block.status === 'submitted'">
+          <mat-checkbox
+            class="item__check"
+            [checked]="block.status === 'submitted'"
+            [indeterminate]="block.status === 'mixed'"
+            (change)="store.setSubmitted(block.days, $event.checked)"
+            [attr.aria-label]="'Zgłoszony: ' + range(block.from, block.to)"
+          />
+          <div class="item__main">
+            <span class="item__range">{{ range(block.from, block.to) }}</span>
+            <span class="item__meta">
+              @switch (block.status) {
+                @case ('submitted') { zgłoszony }
+                @case ('mixed') { zgłoszony częściowo }
+                @default { do zgłoszenia }
+              }
+            </span>
+          </div>
+          <div class="item__score">
+            <span class="item__big">{{ block.days.length }}</span>
+            <span class="item__small">{{ block.days.length === 1 ? 'dzień' : 'dni' }}</span>
+          </div>
+        </li>
+      }
+    </ul>
+  } @else {
+    <p class="panel__empty">Kliknij dzień roboczy w kalendarzu albo użyj „Gites urlopik”.</p>
+  }
+</section>
+
+<section class="panel">
+  <header class="panel__header">
     <mat-icon>auto_awesome</mat-icon>
     <h2>Gites urlopik</h2>
   </header>
@@ -8,19 +47,29 @@
     ({{ daysLabel(store.remaining()) }}).
   </p>
 
-  @if (store.plan().length) {
+  @if (store.scoredPlan().length) {
     <ul class="list">
-      @for (bridge of store.plan(); track bridge.from) {
-        <li class="item">
+      @for (bridge of store.scoredPlan(); track bridge.from; let first = $first) {
+        <li class="item item--bridge" [attr.data-tier]="bridge.tier">
           <div class="item__main">
-            <span class="item__range">{{ range(bridge.from, bridge.to) }}</span>
+            <span class="item__range">
+              {{ range(bridge.days[0], bridge.days[bridge.days.length - 1]) }}
+              @if (first) { <span class="best">najlepszy</span> }
+            </span>
             <span class="item__meta">
-              urlop: {{ range(bridge.days[0], bridge.days[bridge.days.length - 1]) }}
+              <strong>{{ bridge.freeDays }} dni wolnego za {{ bridge.days.length }}</strong>
+              · {{ range(bridge.from, bridge.to) }}
+            </span>
+            <span class="meter" [attr.aria-label]="'Opłacalność ' + bridge.score + '%'">
+              <span class="meter__fill" [style.width.%]="bridge.score"></span>
             </span>
           </div>
           <div class="item__score">
-            <span class="item__big">{{ bridge.freeDays }}</span>
-            <span class="item__small">za {{ bridge.days.length }}</span>
+            <span class="item__big">{{ bridge.score }}%</span>
+            <span class="tier">
+              @if (bridge.tier === 'top') { <mat-icon class="tier__icon">local_fire_department</mat-icon> }
+              {{ tierLabel[bridge.tier] }}
+            </span>
           </div>
           <button mat-icon-button type="button" (click)="store.addDays(bridge.days)"
             [attr.aria-label]="'Weź urlop ' + range(bridge.from, bridge.to)">

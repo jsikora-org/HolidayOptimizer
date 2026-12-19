@@ -108,3 +108,98 @@
   font-size: 0.7rem;
   color: var(--ho-text-dim);
 }
+
+.item--block {
+  padding-left: 0.25rem;
+  border-color: var(--ho-vacation);
+  border-style: dashed;
+}
+
+.item--submitted {
+  border-style: solid;
+  background: var(--ho-vacation-planned-bg);
+
+  .item__big {
+    color: var(--ho-vacation);
+  }
+}
+
+.item__check {
+  --mat-checkbox-selected-icon-color: var(--ho-vacation);
+  --mat-checkbox-selected-hover-icon-color: var(--ho-vacation);
+  --mat-checkbox-selected-focus-icon-color: var(--ho-vacation);
+  --mat-checkbox-selected-pressed-icon-color: var(--ho-vacation);
+}
+
+/* Propozycje mostków — kolor i pasek wg opłacalności. */
+.item--bridge {
+  --tier: var(--ho-accent-cyan);
+  border-color: color-mix(in srgb, var(--tier) 35%, transparent);
+
+  .item__big {
+    color: var(--tier);
+  }
+}
+
+.item--bridge[data-tier='top'] {
+  --tier: #fbbf24;
+  background: rgba(251, 191, 36, 0.1);
+  box-shadow: 0 0 16px rgba(251, 191, 36, 0.18);
+}
+
+.item--bridge[data-tier='ok'] {
+  --tier: #a78bfa;
+}
+
+.item--bridge[data-tier='low'] {
+  --tier: var(--ho-text-dim);
+}
+
+.item__meta strong {
+  color: var(--ho-text);
+  font-weight: 600;
+}
+
+.meter {
+  display: block;
+  height: 4px;
+  margin-top: 0.35rem;
+  border-radius: 2px;
+  background: var(--ho-glass-border);
+  overflow: hidden;
+}
+
+.meter__fill {
+  display: block;
+  height: 100%;
+  border-radius: 2px;
+  background: var(--tier);
+}
+
+.tier {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  font-size: 0.7rem;
+  color: var(--tier);
+  white-space: nowrap;
+}
+
+.tier__icon {
+  width: 14px;
+  height: 14px;
+  font-size: 14px;
+}
+
+.best {
+  margin-left: 0.35rem;
+  padding: 1px 6px;
+  border-radius: 999px;
+  font-size: 0.65rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #1c1b29;
+  background: #fbbf24;
+  vertical-align: middle;
+}

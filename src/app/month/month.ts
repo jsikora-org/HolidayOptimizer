@@ -1,6 +1,7 @@
 import { ChangeDetectionStrategy, Component, input, output } from '@angular/core';
 import { CalendarMonth } from '../core/calendar';
 import { IsoDate, MONTH_NAMES, WEEKDAY_SHORT } from '../core/dates';
+import { BridgeTier } from '../core/optimizer';
 
 @Component({
   selector: 'app-month',
@@ -22,11 +23,13 @@ import { IsoDate, MONTH_NAMES, WEEKDAY_SHORT } from '../core/dates';
             [class.day--weekend]="day.kind === 'weekend'"
             [class.day--holiday]="day.kind === 'holiday'"
             [class.day--selected]="selected().has(day.iso)"
+            [class.day--submitted]="submitted().has(day.iso)"
             [class.day--suggested]="suggested().has(day.iso) && !selected().has(day.iso)"
+            [attr.data-tier]="selected().has(day.iso) ? null : (suggested().get(day.iso) ?? null)"
             [class.day--today]="day.iso === today()"
             [class.day--past]="day.iso < today()"
             [disabled]="day.kind !== 'work'"
-            [attr.title]="day.holidayName ?? null"
+            [attr.title]="day.holidayName ?? (submitted().has(day.iso) ? 'Urlop zgłoszony' : selected().has(day.iso) ? 'Urlop do zgłoszenia' : suggested().has(day.iso) ? 'Propozycja urlopu' : null)"
             [attr.aria-pressed]="day.kind === 'work' ? selected().has(day.iso) : null"
             (click)="toggle.emit(day.iso)"
           >
@@ -41,7 +44,8 @@ import { IsoDate, MONTH_NAMES, WEEKDAY_SHORT } from '../core/dates';
 export class Month {
   readonly month = input.required<CalendarMonth>();
   readonly selected = input.required<ReadonlySet<IsoDate>>();
-  readonly suggested = input.required<ReadonlySet<IsoDate>>();
+  readonly submitted = input.required<ReadonlySet<IsoDate>>();
+  readonly suggested = input.required<ReadonlyMap<IsoDate, BridgeTier>>();
   readonly today = input.required<IsoDate>();
   readonly toggle = output<IsoDate>();
 

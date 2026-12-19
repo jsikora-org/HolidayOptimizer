@@ -23,24 +23,41 @@
         </button>
       </div>
 
-      <mat-form-field appearance="outline" class="allowance" subscriptSizing="dynamic">
-        <mat-label>Pula urlopu</mat-label>
-        <input matInput type="number" min="0" max="366" [value]="store.allowance()" (input)="onAllowance($event)" />
-        <span matTextSuffix>dni</span>
-      </mat-form-field>
+      <div class="fields">
+        <mat-form-field appearance="outline" class="allowance" subscriptSizing="dynamic">
+          <mat-label>Pula urlopu</mat-label>
+          <input matInput type="number" min="0" max="366" [value]="store.allowance()" (input)="onAllowance($event)" />
+          <span matTextSuffix>dni</span>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="allowance allowance--carry" subscriptSizing="dynamic">
+          <mat-label>Zaległy{{ store.carryIsManual() ? '' : ' (auto)' }}</mat-label>
+          <input matInput type="number" min="0" max="366" [value]="store.carry()" (input)="onCarry($event)" />
+          <button matIconSuffix mat-icon-button type="button" (click)="store.resetCarry()"
+            [disabled]="!store.carryIsManual()"
+            matTooltip="Oblicz z poprzedniego roku (pula + zaległy − wykorzystane)"
+            aria-label="Oblicz zaległy urlop z poprzedniego roku">
+            <mat-icon>calculate</mat-icon>
+          </button>
+        </mat-form-field>
+      </div>
 
       <div class="stats">
+        <div class="stat">
+          <span class="stat__value">{{ store.pool() }}</span>
+          <span class="stat__label">do wykorzystania</span>
+        </div>
         <div class="stat">
           <span class="stat__value">{{ store.used() }}</span>
           <span class="stat__label">zaplanowane</span>
         </div>
+        <div class="stat" [class.stat--todo]="store.toSubmit() > 0">
+          <span class="stat__value">{{ store.toSubmit() }}</span>
+          <span class="stat__label">do zgłoszenia</span>
+        </div>
         <div class="stat" [class.stat--warn]="store.remaining() < 0">
           <span class="stat__value">{{ store.remaining() }}</span>
           <span class="stat__label">pozostało</span>
-        </div>
-        <div class="stat">
-          <span class="stat__value">{{ store.holidaysOnWorkdays() }}</span>
-          <span class="stat__label">świąt w tygodniu</span>
         </div>
       </div>
 
@@ -57,7 +74,9 @@
     <div class="legend" aria-hidden="true">
       <span><i class="swatch swatch--holiday"></i> święto</span>
       <span><i class="swatch swatch--weekend"></i> weekend</span>
-      <span><i class="swatch swatch--selected"></i> urlop</span>
+      <span><i class="swatch swatch--planned"></i> urlop do zgłoszenia</span>
+      <span><i class="swatch swatch--submitted"></i> urlop zgłoszony</span>
+      <span><i class="swatch swatch--top"></i> najlepsza propozycja</span>
       <span><i class="swatch swatch--suggested"></i> propozycja</span>
     </div>
 
@@ -67,6 +86,7 @@
           <app-month
             [month]="month"
             [selected]="store.selected()"
+            [submitted]="store.submitted()"
             [suggested]="store.suggested()"
             [today]="store.today"
             (toggle)="store.toggle($event)"

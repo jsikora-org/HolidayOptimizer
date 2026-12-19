@@ -20,6 +20,10 @@
   --ho-weekend-text: #f9a8d4;
   --ho-holiday-bg: linear-gradient(135deg, #e11d48, #ec4899);
   --ho-suggested-bg: rgba(34, 211, 238, 0.12);
+  --ho-vacation: #22c55e;
+  --ho-vacation-planned-bg: rgba(34, 197, 94, 0.22);
+  --ho-vacation-planned-text: #bbf7d0;
+  --ho-vacation-submitted-bg: linear-gradient(135deg, #15803d, #22c55e);
 }
 
 html.light-theme {
@@ -36,6 +40,9 @@ html.light-theme {
   --ho-weekend-bg: rgba(236, 72, 153, 0.12);
   --ho-weekend-text: #be185d;
   --ho-suggested-bg: rgba(8, 145, 178, 0.1);
+  --ho-vacation: #16a34a;
+  --ho-vacation-planned-bg: rgba(22, 163, 74, 0.14);
+  --ho-vacation-planned-text: #166534;
 }
 
 html,

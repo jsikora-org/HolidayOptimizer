@@ -80,16 +80,55 @@
   font-weight: 700;
 }
 
+/* Propozycje: im lepszy mostek, tym mocniej wyróżniony. */
 .day--suggested {
   border: 1px dashed var(--ho-accent-cyan);
   background: var(--ho-suggested-bg);
 }
 
-.day--selected {
-  background: var(--ho-gradient-accent);
-  color: #fff;
+.day--suggested[data-tier='great'] {
+  border-style: solid;
+  background: rgba(34, 211, 238, 0.22);
+}
+
+.day--suggested[data-tier='top'] {
+  border: 2px solid #fbbf24;
+  background: rgba(251, 191, 36, 0.22);
+  color: var(--ho-text);
   font-weight: 700;
-  box-shadow: 0 4px 14px rgba(168, 85, 247, 0.35);
+  box-shadow: 0 0 12px rgba(251, 191, 36, 0.45);
+  animation: pulse 2.4s ease-in-out infinite;
+}
+
+.day--suggested[data-tier='low'] {
+  opacity: 0.75;
+}
+
+@keyframes pulse {
+  50% {
+    box-shadow: 0 0 2px rgba(251, 191, 36, 0.2);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .day--suggested[data-tier='top'] {
+    animation: none;
+  }
+}
+
+/* Urlop: zaplanowany = jasnozielony z obwódką, zgłoszony = pełna zieleń. */
+.day--selected {
+  background: var(--ho-vacation-planned-bg);
+  border: 1.5px solid var(--ho-vacation);
+  color: var(--ho-vacation-planned-text);
+  font-weight: 700;
+}
+
+.day--submitted {
+  background: var(--ho-vacation-submitted-bg);
+  border-color: transparent;
+  color: #fff;
+  box-shadow: 0 4px 14px rgba(34, 197, 94, 0.4);
 }
 
 .day--past:not(.day--selected) {

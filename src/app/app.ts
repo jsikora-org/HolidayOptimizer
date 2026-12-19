@@ -33,4 +33,8 @@ export class App {
   protected onAllowance(event: Event): void {
     this.store.setAllowance(Number((event.target as HTMLInputElement).value));
   }
+
+  protected onCarry(event: Event): void {
+    this.store.setCarry(Number((event.target as HTMLInputElement).value));
+  }
 }
