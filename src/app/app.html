@@ -1,0 +1,81 @@
+<div class="page">
+  <main class="content">
+    <header class="hero">
+      <div class="hero__title">
+        <h1>Holiday Optimizer</h1>
+        <p>Polskie święta, mostki i długie weekendy — zaplanuj urlop tak, żeby wyszło najwięcej wolnego.</p>
+      </div>
+      <button mat-icon-button type="button" class="hero__theme" (click)="theme.toggle()"
+        [matTooltip]="theme.isLight() ? 'Tryb ciemny' : 'Tryb jasny'"
+        [attr.aria-label]="theme.isLight() ? 'Włącz tryb ciemny' : 'Włącz tryb jasny'">
+        <mat-icon>{{ theme.isLight() ? 'dark_mode' : 'light_mode' }}</mat-icon>
+      </button>
+    </header>
+
+    <section class="toolbar">
+      <div class="year">
+        <button mat-icon-button type="button" (click)="store.shiftYear(-1)" aria-label="Poprzedni rok">
+          <mat-icon>chevron_left</mat-icon>
+        </button>
+        <span class="year__value">{{ store.year() }}</span>
+        <button mat-icon-button type="button" (click)="store.shiftYear(1)" aria-label="Następny rok">
+          <mat-icon>chevron_right</mat-icon>
+        </button>
+      </div>
+
+      <mat-form-field appearance="outline" class="allowance" subscriptSizing="dynamic">
+        <mat-label>Pula urlopu</mat-label>
+        <input matInput type="number" min="0" max="366" [value]="store.allowance()" (input)="onAllowance($event)" />
+        <span matTextSuffix>dni</span>
+      </mat-form-field>
+
+      <div class="stats">
+        <div class="stat">
+          <span class="stat__value">{{ store.used() }}</span>
+          <span class="stat__label">zaplanowane</span>
+        </div>
+        <div class="stat" [class.stat--warn]="store.remaining() < 0">
+          <span class="stat__value">{{ store.remaining() }}</span>
+          <span class="stat__label">pozostało</span>
+        </div>
+        <div class="stat">
+          <span class="stat__value">{{ store.holidaysOnWorkdays() }}</span>
+          <span class="stat__label">świąt w tygodniu</span>
+        </div>
+      </div>
+
+      <div class="actions">
+        <button mat-flat-button type="button" (click)="store.applyPlan()" [disabled]="!store.plan().length">
+          <mat-icon>auto_awesome</mat-icon> Gites urlopik
+        </button>
+        <button mat-stroked-button type="button" (click)="store.clearYear()" [disabled]="!store.used()">
+          <mat-icon>restart_alt</mat-icon> Wyczyść
+        </button>
+      </div>
+    </section>
+
+    <div class="legend" aria-hidden="true">
+      <span><i class="swatch swatch--holiday"></i> święto</span>
+      <span><i class="swatch swatch--weekend"></i> weekend</span>
+      <span><i class="swatch swatch--selected"></i> urlop</span>
+      <span><i class="swatch swatch--suggested"></i> propozycja</span>
+    </div>
+
+    <div class="layout">
+      <div class="calendar">
+        @for (month of store.months(); track month.index) {
+          <app-month
+            [month]="month"
+            [selected]="store.selected()"
+            [suggested]="store.suggested()"
+            [today]="store.today"
+            (toggle)="store.toggle($event)"
+          />
+        }
+      </div>
+      <app-planner-panel class="side" />
+    </div>
+  </main>
+
+  <app-footer />
+</div>

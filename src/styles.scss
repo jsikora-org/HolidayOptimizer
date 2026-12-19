@@ -1,0 +1,59 @@
+@use './theme';
+
+:root {
+  --ho-gradient-accent: linear-gradient(135deg, #a855f7 0%, #ec4899 50%, #22d3ee 100%);
+  --ho-gradient-bg: radial-gradient(circle at 15% 0%, rgba(168, 85, 247, 0.35), transparent 45%),
+    radial-gradient(circle at 85% 15%, rgba(34, 211, 238, 0.25), transparent 40%),
+    radial-gradient(circle at 50% 100%, rgba(236, 72, 153, 0.18), transparent 50%),
+    #0b0b14;
+  --ho-glass-bg: rgba(255, 255, 255, 0.05);
+  --ho-glass-border: rgba(255, 255, 255, 0.12);
+  --ho-glass-blur: blur(16px);
+  --ho-font-display: 'Space Grotesk', 'Helvetica Neue', sans-serif;
+  --ho-font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  --ho-accent-cyan: #22d3ee;
+
+  --ho-text: #f1f0f7;
+  --ho-text-dim: #b8b6c8;
+  --ho-field-bg: rgba(255, 255, 255, 0.05);
+  --ho-weekend-bg: rgba(236, 72, 153, 0.12);
+  --ho-weekend-text: #f9a8d4;
+  --ho-holiday-bg: linear-gradient(135deg, #e11d48, #ec4899);
+  --ho-suggested-bg: rgba(34, 211, 238, 0.12);
+}
+
+html.light-theme {
+  --ho-gradient-bg: radial-gradient(circle at 15% 0%, rgba(168, 85, 247, 0.18), transparent 45%),
+    radial-gradient(circle at 85% 15%, rgba(34, 211, 238, 0.16), transparent 40%),
+    radial-gradient(circle at 50% 100%, rgba(236, 72, 153, 0.1), transparent 50%),
+    #f7f6fb;
+  --ho-glass-bg: rgba(255, 255, 255, 0.65);
+  --ho-glass-border: rgba(20, 16, 40, 0.1);
+  --ho-accent-cyan: #0891b2;
+  --ho-text: #1c1b29;
+  --ho-text-dim: #5b5970;
+  --ho-field-bg: rgba(20, 16, 40, 0.05);
+  --ho-weekend-bg: rgba(236, 72, 153, 0.12);
+  --ho-weekend-text: #be185d;
+  --ho-suggested-bg: rgba(8, 145, 178, 0.1);
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: var(--ho-font-display);
+  background: var(--ho-gradient-bg);
+  background-attachment: fixed;
+  color: var(--ho-text);
+  min-height: 100vh;
+}
+
+/* Przycisk filled — gradient zamiast płaskiego primary, jak w B2B-calculator. */
+.mat-mdc-unelevated-button:not(:disabled) {
+  background: var(--ho-gradient-accent) !important;
+  color: #fff !important;
+}

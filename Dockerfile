@@ -1,13 +1,13 @@
-# Stage 1: build Angulara
-# Angular 15 wspiera Node 14/16/18 — przypięte do 18 (node:latest łamał build).
-FROM node:18 AS build
+# Stage 1: build Angulara (21 wymaga Node >= 20.19 / 22.12)
+FROM node:22 AS build
 
 WORKDIR /app
 COPY package*.json ./
 RUN npm ci
 
 COPY . .
-RUN npm run build -- --output-path=dist/holiday-optimizer
+# outputPath w angular.json: dist/holiday-optimizer (bez podkatalogu browser/)
+RUN npm run build
 
 # Stage 2: serwowanie przez nginx
 FROM nginx:alpine

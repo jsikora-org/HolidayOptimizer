@@ -1,0 +1,74 @@
+<section class="panel">
+  <header class="panel__header">
+    <mat-icon>auto_awesome</mat-icon>
+    <h2>Gites urlopik</h2>
+  </header>
+  <p class="panel__hint">
+    Najlepsze mostki w {{ store.year() }} mieszczące się w pozostałej puli
+    ({{ daysLabel(store.remaining()) }}).
+  </p>
+
+  @if (store.plan().length) {
+    <ul class="list">
+      @for (bridge of store.plan(); track bridge.from) {
+        <li class="item">
+          <div class="item__main">
+            <span class="item__range">{{ range(bridge.from, bridge.to) }}</span>
+            <span class="item__meta">
+              urlop: {{ range(bridge.days[0], bridge.days[bridge.days.length - 1]) }}
+            </span>
+          </div>
+          <div class="item__score">
+            <span class="item__big">{{ bridge.freeDays }}</span>
+            <span class="item__small">za {{ bridge.days.length }}</span>
+          </div>
+          <button mat-icon-button type="button" (click)="store.addDays(bridge.days)"
+            [attr.aria-label]="'Weź urlop ' + range(bridge.from, bridge.to)">
+            <mat-icon>add_circle</mat-icon>
+          </button>
+        </li>
+      }
+    </ul>
+    <button mat-flat-button type="button" class="panel__cta" (click)="store.applyPlan()">
+      <mat-icon>bolt</mat-icon> Zaplanuj wszystkie
+    </button>
+  } @else {
+    <p class="panel__empty">
+      @if (store.remaining() <= 0) {
+        Pula urlopu na ten rok wykorzystana.
+      } @else {
+        Brak mostków do zaproponowania — wszystkie okazje już wykorzystane.
+      }
+    </p>
+  }
+</section>
+
+<section class="panel">
+  <header class="panel__header">
+    <mat-icon>beach_access</mat-icon>
+    <h2>Długie weekendy</h2>
+  </header>
+
+  @if (store.streaks().length) {
+    <ul class="list">
+      @for (streak of store.streaks(); track streak.from) {
+        <li class="item" [class.item--vacation]="streak.vacationDays > 0">
+          <div class="item__main">
+            <span class="item__range">{{ range(streak.from, streak.to) }}</span>
+            <span class="item__meta">
+              {{ streak.holidays.join(', ') || 'urlop' }}
+            </span>
+          </div>
+          <div class="item__score">
+            <span class="item__big">{{ streak.length }}</span>
+            <span class="item__small">
+              @if (streak.vacationDays) { urlop: {{ streak.vacationDays }} } @else { gratis }
+            </span>
+          </div>
+        </li>
+      }
+    </ul>
+  } @else {
+    <p class="panel__empty">Brak dłuższych przerw.</p>
+  }
+</section>

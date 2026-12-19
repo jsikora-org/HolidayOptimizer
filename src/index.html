@@ -2,15 +2,27 @@
 <html lang="pl">
 <head>
   <meta charset="utf-8">
-  <title>HolidayOptimizer</title>
+  <title>Holiday Optimizer – planer urlopu i długich weekendów</title>
+  <meta name="description" content="Kalendarz polskich świąt, który podpowiada, kiedy wziąć urlop, żeby mieć najdłuższe długie weekendy.">
   <base href="/">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b0b14">
   <link rel="icon" type="image/x-icon" href="favicon.ico">
   <link rel="preconnect" href="https://fonts.gstatic.com">
-  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+  <script>
+    // Klasa motywu przed pierwszym renderem (bez mignięcia) — ThemeService czyta ten sam klucz.
+    (function () {
+      try {
+        if (localStorage.getItem('holiday-optimizer-theme') === 'light') {
+          document.documentElement.classList.add('light-theme');
+        }
+      } catch (e) {}
+    })();
+  </script>
 </head>
-<body class="mat-typography">
+<body>
   <app-root></app-root>
 </body>
 </html>

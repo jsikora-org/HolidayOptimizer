@@ -1,36 +1,32 @@
-# HolidayOptimizer
-Simple Calendar with polish holidays to automaticaly find, select and sum holidays needed to fill all 'gaps' between weekends and holidays.
-User can either manually select days and check how many free days from available is needed to have "long weekend".
+# Holiday Optimizer
 
-Live version: https://holidays.jsikora.uk/
+Kalendarz z polskimi świętami, który podpowiada, kiedy wziąć urlop, żeby z jak najmniejszej
+liczby dni urlopu zrobić jak najdłuższe wolne.
+
+- święta stałe i ruchome (Wielkanoc, Zielone Świątki, Boże Ciało), z uwzględnieniem zmian
+  w ustawie (Trzech Króli od 2011, Wigilia od 2025),
+- **Gites urlopik** — wyszukuje „mostki” (dni robocze między wolnymi), sortuje je według
+  opłacalności i dopasowuje do pozostałej puli urlopu,
+- lista długich weekendów w wybranym roku,
+- pula urlopu per rok, zapis w `localStorage`, jasny/ciemny motyw.
+
+Live: https://holidays.jsikora.uk/
+
+## Development
+
+```bash
+npm ci
+npm start          # http://localhost:4200/
+npm test           # testy jednostkowe (vitest)
+npm run build      # dist/holiday-optimizer
+```
+
+Podgląd przez proxy code-servera: `npx ng serve -c codeserver --host 0.0.0.0` →
+`https://<code-server>/absproxy/4200/`.
+
+Stack: Angular 21 (standalone, signals, zoneless), Angular Material 3.
 
 ## Deployment
 
 Push na `develop` → GitHub Actions (self-hosted runner w jsikora-org) buduje obraz do GHCR
 i wdraża na k3s (`deployment/k8s`, namespace `holiday-optimizer`, VIP `192.168.0.81:5592`).
-
-This project was generated with [Angular CLI](https://github.com/angular/angular-cli) version 15.0.2.
-
-## Development server
-
-Run `ng serve` for a dev server. Navigate to `http://localhost:4200/`. The application will automatically reload if you change any of the source files.
-
-## Code scaffolding
-
-Run `ng generate component component-name` to generate a new component. You can also use `ng generate directive|pipe|service|class|guard|interface|enum|module`.
-
-## Build
-
-Run `ng build` to build the project. The build artifacts will be stored in the `dist/` directory.
-
-## Running unit tests
-
-Run `ng test` to execute the unit tests via [Karma](https://karma-runner.github.io).
-
-## Running end-to-end tests
-
-Run `ng e2e` to execute the end-to-end tests via a platform of your choice. To use this command, you need to first add a package that implements end-to-end testing capabilities.
-
-## Further help
-
-To get more help on the Angular CLI use `ng help` or go check out the [Angular CLI Overview and Command Reference](https://angular.io/cli) page.
