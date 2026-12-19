@@ -39,12 +39,8 @@ export class PlannerStore {
     () => this.days().filter((d) => d.kind === 'holiday' && d.weekday < 5).length,
   );
 
-  /** Mostki od dziś (dla bieżącego roku) albo od początku roku (dla przyszłych). */
-  readonly bridges = computed(() =>
-    findBridges(this.days(), this.selectedDates(), {
-      notBefore: this.year() === new Date().getFullYear() ? this.today : undefined,
-    }),
-  );
+  /** Mostki w całym wybranym roku (także w bieżącym, żeby dało się odtworzyć/zaplanować cały rok). */
+  readonly bridges = computed(() => findBridges(this.days(), this.selectedDates()));
   readonly plan = computed(() => planBridges(this.bridges(), Math.max(this.remaining(), 0)));
   readonly suggested = computed(() => new Set(this.plan().flatMap((b) => b.days)));
   readonly streaks = computed(() => freeStreaks(this.days(), this.selectedDates()));
