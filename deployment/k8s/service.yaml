@@ -1,0 +1,19 @@
+# VIP 192.168.0.81 współdzielony z conficast/carwash/portfolio/b2b-calculator (kube-vip pozwala
+# kilku Service'om na jeden loadBalancerIP, różne porty). Port 5592 zweryfikowany jako wolny
+# na tym VIP w chwili pisania (zajęte: 5550, 5551, 5558, 5559, 5560, 5569, 5590, 5591,
+# 7755, 7756, 8844, 8845) — jeśli w międzyczasie ktoś go zajął, zmień tu i w NPM.
+apiVersion: v1
+kind: Service
+metadata:
+  name: holiday-optimizer-web-lb
+  namespace: holiday-optimizer
+spec:
+  type: LoadBalancer
+  loadBalancerClass: kube-vip.io/kube-vip-class
+  loadBalancerIP: 192.168.0.81
+  selector:
+    app: holiday-optimizer-web
+  ports:
+    - port: 5592
+      targetPort: 80
+      name: http

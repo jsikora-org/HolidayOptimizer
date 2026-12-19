@@ -2,9 +2,12 @@
 Simple Calendar with polish holidays to automaticaly find, select and sum holidays needed to fill all 'gaps' between weekends and holidays.
 User can either manually select days and check how many free days from available is needed to have "long weekend".
 
-Live version: <br>
-https://holidays-prod-b2b-calculator-caj6kl.mo2.mogenius.io/ <br>
-https://holidays.grawires.pl/
+Live version: https://holidays.jsikora.uk/
+
+## Deployment
+
+Push na `develop` → GitHub Actions (self-hosted runner w jsikora-org) buduje obraz do GHCR
+i wdraża na k3s (`deployment/k8s`, namespace `holiday-optimizer`, VIP `192.168.0.81:5592`).
 
 This project was generated with [Angular CLI](https://github.com/angular/angular-cli) version 15.0.2.
 
